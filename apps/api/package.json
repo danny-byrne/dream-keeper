@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  }
+}
