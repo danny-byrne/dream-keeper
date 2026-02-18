@@ -1,9 +1,20 @@
 import type { DreamEntry } from "../types";
+import { Card } from "./ui/Card";
+import * as styles from "./DreamCard.css";
 
 function dateLabel(d: DreamEntry) {
   if (d.occurredAtLabel) return d.occurredAtLabel;
   if (d.occurredAtStart) return new Date(d.occurredAtStart).toDateString();
   return `Logged ${new Date(d.loggedAt).toDateString()}`;
+}
+
+function moodIcon(mood?: DreamEntry["mood"]) {
+  if (!mood) return null;
+  if (mood === "happy") return "🙂";
+  if (mood === "sad") return "☹︎";
+  if (mood === "awe") return "✨";
+  if (mood === "anxious") return "😬";
+  return "😐";
 }
 
 export default function DreamCard({
@@ -14,42 +25,23 @@ export default function DreamCard({
   onClick: () => void;
 }) {
   return (
-    <button
-      onClick={onClick}
-      className="w-full rounded-2xl border border-neutral-800 bg-neutral-950 p-4 text-left hover:bg-neutral-900"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="truncate text-lg font-semibold">
-            {dream.title || "Untitled"}
-          </div>
-          <div className="mt-0.5 text-xs text-neutral-400">
-            {dateLabel(dream)}
-          </div>
+    <button className={styles.cardButton} onClick={onClick}>
+      <Card>
+        <h3 className={styles.title}>{dream.title || "Untitled"}</h3>
+
+        <div className={styles.metaRow}>
+          <span>{dateLabel(dream)}</span>
+          <span className={styles.indicators}>
+            {dream.lucidity ? <span title="Lucid">🧠</span> : null}
+            {dream.hasAttachments ? <span title="Attachments">📎</span> : null}
+            {moodIcon(dream.mood) ? (
+              <span title="Mood">{moodIcon(dream.mood)}</span>
+            ) : null}
+          </span>
         </div>
 
-        <div className="flex shrink-0 gap-1 text-xs text-neutral-300">
-          {dream.lucidity ? <span title="Lucid">🧠</span> : null}
-          {dream.hasAttachments ? <span title="Attachments">📎</span> : null}
-          {dream.mood ? (
-            <span title="Mood">
-              {dream.mood === "happy"
-                ? "🙂"
-                : dream.mood === "sad"
-                  ? "☹︎"
-                  : dream.mood === "awe"
-                    ? "✨"
-                    : dream.mood === "anxious"
-                      ? "😬"
-                      : "😐"}
-            </span>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="mt-2 line-clamp-2 text-sm text-neutral-200">
-        {dream.plainText}
-      </div>
+        <div className={styles.snippet}>{dream.plainText}</div>
+      </Card>
     </button>
   );
 }

@@ -47,10 +47,10 @@ createGlobalTheme(":root", vars, {
     accent: "rgba(180,160,255,0.85)",
   },
   radius: {
-    sm: "12px",
-    md: "16px",
-    lg: "22px",
-    xl: "28px",
+    sm: "10px",
+    md: "14px",
+    lg: "18px",
+    xl: "22px",
   },
   space: {
     xs: "8px",

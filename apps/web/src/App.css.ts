@@ -40,4 +40,12 @@ export const brandSub = style({
 export const stack = style({
   display: "grid",
   gap: vars.space.sm,
+  width: "100%",
+  justifySelf: "stretch",
+  alignSelf: "stretch",
+  textAlign: "left",
+  background: "transparent",
+  border: "none",
+  padding: 0,
+  cursor: "pointer",
 });

@@ -3,6 +3,9 @@ import { vars } from "../styles/theme.css";
 
 export const cardButton = style({
   width: "100%",
+  display: "block",
+  justifySelf: "stretch",
+  alignSelf: "stretch",
   textAlign: "left",
   background: "transparent",
   border: "none",

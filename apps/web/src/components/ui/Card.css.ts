@@ -3,6 +3,7 @@ import { vars } from "../../styles/theme.css";
 
 export const card = style({
   width: "100%",
+  display: "block",
   borderRadius: vars.radius.xl,
   border: `1px solid ${vars.color.border}`,
   background: vars.color.surface,
